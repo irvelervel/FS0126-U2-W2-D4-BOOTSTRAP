@@ -1,0 +1,32 @@
+@import './scss/functions';
+@import './scss/variables';
+
+// qui dentro applichiamo le nostre modifiche!
+
+// andiamo ad esempio a personalizzare/cambiare/aggiungere COLORI
+// i colori di bootstrap sono salvati dentro una MAPPA ($theme-colors)
+
+$new-theme-colors: (
+  'primary': rgb(137, 35, 137),
+  'secondary': rgb(227, 88, 220),
+  'giangiorgio': rgb(66, 251, 66),
+);
+
+// ora andiamo a FONDERE i nostri colori su quelli di bootstrap!
+$theme-colors: map-merge($theme-colors, $new-theme-colors);
+// ora ho modificato $theme-colors
+
+$new-spacers: (
+  6: $spacer * 4,
+  7: $spacer * 5,
+);
+
+$spacers: map-merge($spacers, $new-spacers);
+
+// l'ultimo passaggio sarà andare ad importare tutto il resto dei partials, in questo modo
+// andremo a creare tutte le sfumature dei nostri nuovi colori e tutti i componenti derivati
+
+@import './scss/bootstrap.scss';
+// questa riga NON VA a ri-sovrascrivere tutte le vostre personalizzazioni perchè ogni variabile
+// in bootstrap è definita con il flag !default che significa: "creo questa variabile a meno
+// che non sia GIÀ stata creata precedentemente".
